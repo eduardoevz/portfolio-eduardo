@@ -90,7 +90,7 @@ export default function Projects() {
                 <LazyVideo src={p.media} label={p.title} />
               ) : p.media ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.media} alt={p.title} className="size-full object-cover object-top" loading="lazy" />
+                <img src={p.media} alt={p.title} className="size-full object-cover object-top" loading="lazy" decoding="async" fetchPriority="low" />
               ) : p.id === "telegram" ? (
                 <svg viewBox="0 0 200 100" className="size-full p-6" aria-hidden>
                   {[78, 54, 92, 33].map((w, i) => (

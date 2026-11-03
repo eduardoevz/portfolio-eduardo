@@ -26,10 +26,6 @@ export default function Hero() {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      tl.from(".h-line", { yPercent: 110, duration: 1.1, stagger: 0.14, delay: 0.15 })
-        .from(".h-fade", { opacity: 0, y: 18, duration: 0.8, stagger: 0.1 }, "-=0.6")
-        .from(".h-canvas", { opacity: 0, scale: 0.85, duration: 1.6 }, 0.1);
       const move = (e: PointerEvent) => {
         gsap.to(glow.current, { x: e.clientX, y: e.clientY, duration: 0.7, ease: "power3.out" });
       };
@@ -50,16 +46,16 @@ export default function Hero() {
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <h1 className="max-w-[44rem] font-display text-[clamp(2.2rem,6vw,4.9rem)] font-bold leading-[1.04]">
           <span className="block overflow-hidden pb-1">
-            <span className="h-line block">{t.hero.title1[lang]}</span>
+            <span className="h-line block" style={{ ["--i" as string]: 0 }}>{t.hero.title1[lang]}</span>
           </span>
           <span className="block overflow-hidden pb-2">
-            <span className="h-line block text-transparent [-webkit-text-stroke:1.5px_var(--cyan)]">
+            <span className="h-line block text-transparent [-webkit-text-stroke:1.5px_var(--cyan)]" style={{ ["--i" as string]: 1 }}>
               {t.hero.title2[lang]}
             </span>
           </span>
         </h1>
-        <p className="h-fade mt-7 max-w-xl text-lg text-muted">{t.hero.sub[lang]}</p>
-        <div className="h-fade mt-9 flex flex-wrap gap-3">
+        <p className="h-sub mt-7 max-w-xl text-lg text-muted">{t.hero.sub[lang]}</p>
+        <div className="h-fade mt-9 flex flex-wrap gap-3" style={{ ["--i" as string]: 0 }}>
           <a
             href={whatsappLink(t.hero.wa[lang])}
             target="_blank"
@@ -72,7 +68,7 @@ export default function Hero() {
             {t.hero.secondary[lang]}
           </a>
         </div>
-        <p className="h-fade mt-10 hidden text-sm text-muted/80 lg:block">{t.hero.hint[lang]}</p>
+        <p className="h-fade mt-10 hidden text-sm text-muted/80 lg:block" style={{ ["--i" as string]: 1 }}>{t.hero.hint[lang]}</p>
       </div>
     </section>
   );
