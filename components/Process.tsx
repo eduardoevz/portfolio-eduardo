@@ -27,7 +27,6 @@ export default function Process() {
       );
       gsap.utils.toArray<HTMLElement>(".proc-step").forEach((el) => {
         gsap.from(el, {
-          opacity: 0.25,
           y: 24,
           duration: 0.7,
           ease: "power3.out",

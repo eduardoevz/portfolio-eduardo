@@ -1,12 +1,45 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLang } from "./Providers";
 import { t } from "@/lib/content";
 
 gsap.registerPlugin(ScrollTrigger);
+
+function LazyVideo({ src, label }: { src: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [load, setLoad] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setLoad(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video
+      ref={ref}
+      src={load ? src : undefined}
+      className="size-full object-cover"
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={label}
+    />
+  );
+}
 
 export default function Projects() {
   const { lang } = useLang();
@@ -54,16 +87,7 @@ export default function Projects() {
           >
             <div className="relative h-44 overflow-hidden border-b border-line bg-panel2">
               {p.media?.endsWith(".mp4") ? (
-                <video
-                  src={p.media}
-                  className="size-full object-cover"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-label={p.title}
-                />
+                <LazyVideo src={p.media} label={p.title} />
               ) : p.media ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={p.media} alt={p.title} className="size-full object-cover object-top" loading="lazy" />

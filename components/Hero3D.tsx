@@ -127,13 +127,14 @@ function Scene({ reduced }: { reduced: boolean }) {
   );
 }
 
-export default function Hero3D() {
+export default function Hero3D({ active = true }: { active?: boolean }) {
   const reduced =
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
     <Canvas
       camera={{ position: [0, 0, 7.5], fov: 50 }}
-      dpr={[1, 1.75]}
+      dpr={[1, 1.5]}
+      frameloop={active ? "always" : "never"}
       gl={{ antialias: true, alpha: true }}
       aria-hidden
     >

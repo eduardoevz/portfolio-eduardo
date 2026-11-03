@@ -45,7 +45,7 @@ export default function Nav() {
       }`}
     >
       <nav aria-label="Principal" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-        <a href="#inicio" className="font-display text-lg font-bold" aria-label="Eduardo Velásquez">
+        <a href="#inicio" className="font-display text-lg font-bold" aria-label="EV. Eduardo Velásquez, inicio">
           EV<span className="text-cyan">.</span>
         </a>
 

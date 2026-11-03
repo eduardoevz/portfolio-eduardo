@@ -19,6 +19,29 @@ export default function Morph() {
   const progress = useRef(0);
   const [stage, setStage] = useState(0);
   const [active, setActive] = useState(false);
+  const [near, setNear] = useState(false);
+
+  // El lienzo 3D (1.400 puntos) no compite con la carga inicial: se crea a los 3,5 s
+  // o en cuanto la sección entra en pantalla, lo que ocurra primero.
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const timer = setTimeout(() => setNear(true), 3500);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(el);
+    return () => {
+      clearTimeout(timer);
+      io.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -68,7 +91,7 @@ export default function Morph() {
       className="morph relative isolate h-svh overflow-hidden border-y border-line"
     >
       <div className="absolute inset-0 -z-10">
-        <MorphScene progress={progress} active={active} />
+        {near && <MorphScene progress={progress} active={active} />}
       </div>
       <div
         className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/80 via-40% to-transparent lg:bg-gradient-to-r lg:via-ink/50 lg:via-45%"

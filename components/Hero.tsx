@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useLang } from "./Providers";
 import { t, whatsappLink } from "@/lib/content";
@@ -12,6 +12,16 @@ export default function Hero() {
   const { lang } = useLang();
   const root = useRef<HTMLElement>(null);
   const glow = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
+
+  // La escena 3D deja de dibujar cuando la portada sale de pantalla
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -33,7 +43,7 @@ export default function Hero() {
     <section id="inicio" ref={root} className="relative isolate flex min-h-svh items-end overflow-hidden pb-14 pt-24 lg:items-center lg:pb-0">
       <div ref={glow} className="cursor-glow" aria-hidden />
       <div className="h-canvas absolute inset-0 -z-10 lg:left-[32%]">
-        <Hero3D />
+        <Hero3D active={inView} />
       </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/85 via-45% to-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/60 lg:via-40% lg:to-transparent" aria-hidden />
 

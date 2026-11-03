@@ -36,7 +36,7 @@ export default function Proof() {
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,320px)_1fr]">
         <div className="relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-[2rem] border border-line">
           <Image
-            src="/media/eduardo.png"
+            src="/media/eduardo.webp"
             alt="Eduardo Velásquez"
             fill
             sizes="(min-width:1024px) 320px, 80vw"

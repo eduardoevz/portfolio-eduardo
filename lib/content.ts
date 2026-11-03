@@ -157,7 +157,7 @@ export const t = {
         stack: "Python · PyTorch",
         live: null,
         repo: "https://github.com/eduardoevz/fullstack-27m",
-        media: "/media/nexora-demo.gif",
+        media: "/media/nexora-demo.webp",
         color: "#8C7BFF",
       },
       {

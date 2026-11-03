@@ -15,6 +15,7 @@ const hanken = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-eduardo-velasquez.vercel.app"),
   title: "Eduardo Velásquez · Apps, marketing, video y automatización",
   description:
     "Un solo aliado para todo lo digital: apps web y móviles, publicidad y marketing digital, edición de video y sistemas automatizados. Managua, Nicaragua.",
@@ -24,7 +25,9 @@ export const metadata: Metadata = {
       "Apps web y móviles, marketing digital, edición de video y automatización para cualquier negocio.",
     type: "website",
     locale: "es_NI",
+    siteName: "Eduardo Velásquez",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
