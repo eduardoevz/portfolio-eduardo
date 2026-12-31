@@ -94,72 +94,294 @@ export const t = {
           es: ["Procesos que se ejecutan solos con Python", "Asistentes de IA para atender y analizar", "Reportes y alertas automáticas", "Conexión entre tus herramientas actuales"],
           en: ["Processes that run on their own with Python", "AI assistants to answer and analyze", "Automatic reports and alerts", "Connections between the tools you already use"],
         },
-        proof: { es: "Respaldo: modelo de lenguaje propio, CardioPredict AI, descargador con reanudación", en: "Backed by: own language model, CardioPredict AI, resumable downloader" },
+        proof: { es: "Respaldo: CIRYN-1, Nexora, CardioPredict AI y el descargador con reanudación", en: "Backed by: CIRYN-1, Nexora, CardioPredict AI and the resumable downloader" },
       },
     ],
   },
   projects: {
     title: { es: "Trabajo real, con enlaces y código.", en: "Real work, with links and code." },
-    lead: { es: "Todo lo que ves aquí existe y lo puedes revisar.", en: "Everything here exists and you can check it." },
+    lead: {
+      es: "Cada proyecto abre con un video corto y sigue con capturas. Puedes recorrerlas con el mouse, el tacto o las flechas del teclado.",
+      en: "Each project opens with a short video, then screenshots. Browse them with the mouse, touch or the arrow keys.",
+    },
+    jump: { es: "Ir a un proyecto", en: "Jump to a project" },
     open: { es: "Abrir", en: "Open" },
     code: { es: "Código", en: "Code" },
+    android: { es: "Android", en: "Android" },
+    more: { es: "Otros trabajos", en: "Other work" },
+    carousel: {
+      role: { es: "carrusel", en: "carousel" },
+      prev: { es: "Diapositiva anterior", en: "Previous slide" },
+      next: { es: "Diapositiva siguiente", en: "Next slide" },
+      of: { es: "de", en: "of" },
+      slide: { es: "Diapositiva", en: "Slide" },
+      video: { es: "Video", en: "Video" },
+      shot: { es: "Captura", en: "Screenshot" },
+      hint: {
+        es: "Usa las flechas izquierda y derecha para cambiar de diapositiva. Inicio y Fin van a la primera y a la última.",
+        en: "Use the left and right arrow keys to change slides. Home and End jump to the first and last.",
+      },
+      dots: { es: "Elegir diapositiva", en: "Choose a slide" },
+    },
     items: [
       {
-        id: "financewise",
-        title: "FinanceWise AI",
-        tag: { es: "Web + IA", en: "Web + AI" },
+        id: "ciryn",
+        title: "CIRYN-1",
+        tag: { es: "IA + RAG local", en: "AI + local RAG" },
         desc: {
-          es: "Sube tu balance general y estado de resultados y recibe razones financieras, análisis DuPont y una interpretación en español. Exporta a PDF y Excel.",
-          en: "Upload your balance sheet and income statement and get ratios, DuPont analysis and a plain-language read-out. Exports to PDF and Excel.",
+          es: "Asistente bilingüe español/inglés, entrenado desde cero en un portátil sin GPU. Consulta una base local y cita la fuente cuando hay evidencia. En la evaluación documentada, con Mini-RAG activado, la precisión factual combinada fue 85,0 % (17/20).",
+          en: "Bilingual Spanish/English assistant, trained from scratch on a laptop with no GPU. It queries a local knowledge base and cites the source when there is evidence. In the documented evaluation, with Mini-RAG on, combined factual accuracy was 85.0% (17/20).",
         },
-        stack: "Next.js · Firebase · Gemini",
-        live: "https://financewise-ai.vercel.app",
-        repo: "https://github.com/eduardoevz/financewise-ai",
-        media: "/media/financewise.jpg",
-        color: "#3DE3FF",
+        stack: "Python · PyTorch · FastAPI · Next.js · SQLite FTS5",
+        live: null as string | null,
+        repo: "https://github.com/eduardoevz/CIRYN-1",
+        android: null as string | null,
+        color: "#5CE1E6",
+        video: {
+          src: "/media/projects/ciryn/ciryn.mp4",
+          poster: "/media/projects/ciryn/poster.webp",
+          label: {
+            es: "Video stop-motion de CIRYN-1: el modelo bilingüe responde una pregunta y cita la fuente local que consultó.",
+            en: "Stop-motion video of CIRYN-1: the bilingual model answers a question and cites the local source it consulted.",
+          },
+        },
+        shots: [
+          {
+            src: "/media/projects/ciryn/01-conversacion.webp",
+            alt: {
+              es: "CIRYN-1 Studio responde cuál es la capital de Francia.",
+              en: "CIRYN-1 Studio answers what the capital of France is.",
+            },
+          },
+          {
+            src: "/media/projects/ciryn/02-fuentes.webp",
+            alt: {
+              es: "CIRYN-1 Studio muestra la fuente local de la respuesta.",
+              en: "CIRYN-1 Studio shows the local source of the answer.",
+            },
+          },
+        ],
       },
       {
-        id: "cora",
-        title: "Cora",
-        tag: { es: "App móvil", en: "Mobile app" },
+        id: "nexora",
+        title: "Nexora",
+        tag: { es: "IA + código", en: "AI + code" },
         desc: {
-          es: "Acompañante de salud femenina por etapa de vida: registro de síntomas, ciclo, embarazo y un asistente con límites claros que nunca diagnostica. Proyecto de hackathon (CTO).",
-          en: "Women's health companion by life stage: symptom logging, cycle, pregnancy and an assistant with clear limits that never diagnoses. Hackathon project (CTO).",
+          es: "Modelo de código de 20,45 millones de parámetros, con autocompletado y relleno en el cursor, servido en un editor web local. Entrenado desde cero en CPU. En fragmentos de 512 tokens, la sintaxis estricta de la versión 2 llegó a 72 %.",
+          en: "A 20.45-million-parameter code model with autocomplete and fill-in-the-middle, served in a local web editor. Trained from scratch on CPU. On 512-token fragments, strict syntax for version 2 reached 72%.",
         },
-        stack: "Expo · React Native · Supabase",
-        live: null as string | null,
-        repo: "https://github.com/eduardoevz/Volcanic-2026",
-        media: "/media/cora.jpg",
-        color: "#FF6BD6",
+        stack: "Python · PyTorch · HTML · CSS · JavaScript",
+        live: null,
+        repo: "https://github.com/eduardoevz/nexora",
+        android: null,
+        color: "#8C7BFF",
+        video: {
+          src: "/media/projects/nexora/nexora.mp4",
+          poster: "/media/projects/nexora/poster.webp",
+          label: {
+            es: "Video stop-motion de Nexora: el editor propone código en el cursor y cada propuesta se revisa antes de probarla.",
+            en: "Stop-motion video of Nexora: the editor proposes code at the cursor and each suggestion is reviewed before trying it.",
+          },
+        },
+        shots: [
+          {
+            src: "/media/projects/nexora/01-editor.webp",
+            alt: {
+              es: "Editor de Nexora con una función TypeScript lista para completar.",
+              en: "Nexora editor with a TypeScript function ready to complete.",
+            },
+          },
+          {
+            src: "/media/projects/nexora/02-generacion.webp",
+            alt: {
+              es: "Nexora rellena el cuerpo de una función en el cursor.",
+              en: "Nexora fills in a function body at the cursor.",
+            },
+          },
+          {
+            src: "/media/projects/nexora/03-modelo.webp",
+            alt: {
+              es: "Ficha del modelo fullstack-27m v2 con resultados medidos.",
+              en: "Model card for fullstack-27m v2 with measured results.",
+            },
+          },
+        ],
       },
       {
         id: "agroeco",
         title: "AgroEco",
         tag: { es: "IA + Web", en: "AI + Web" },
         desc: {
-          es: "Diagnostica enfermedades de cultivos a partir de una foto y mapea brotes en el territorio. Funciona sin conexión para el campo.",
-          en: "Diagnoses crop diseases from a photo and maps outbreaks across the territory. Works offline for field use.",
+          es: "Reconoce posibles enfermedades del cultivo a partir de una foto y registra el foco con GPS sobre OpenStreetMap. El catálogo documentado cubre 6 cultivos y 20 patologías.",
+          en: "Recognizes possible crop diseases from a photo and records the outbreak with GPS on OpenStreetMap. The documented catalog covers 6 crops and 20 pathologies.",
         },
-        stack: "Next.js · FastAPI · PyTorch",
+        stack: "Next.js · FastAPI · PyTorch · MobileNetV3 · Gemini · Firebase",
         live: null,
         repo: "https://github.com/eduardoevz/AgroEco",
-        media: "/media/agroeco.jpg",
+        android: null,
         color: "#7CFFB2",
+        video: {
+          src: "/media/projects/agroeco/agroeco.mp4",
+          poster: "/media/projects/agroeco/poster.webp",
+          label: {
+            es: "Video stop-motion de AgroEco: el mapa epidemiológico muestra dónde están los brotes del cultivo.",
+            en: "Stop-motion video of AgroEco: the epidemiological map shows where the crop outbreaks are.",
+          },
+        },
+        shots: [
+          {
+            src: "/media/projects/agroeco/01-panel.webp",
+            alt: {
+              es: "Panel de AgroEco con datos de demostración.",
+              en: "AgroEco dashboard with demonstration data.",
+            },
+          },
+          {
+            src: "/media/projects/agroeco/02-mapa.webp",
+            alt: {
+              es: "Mapa epidemiológico de brotes en AgroEco.",
+              en: "Epidemiological outbreak map in AgroEco.",
+            },
+          },
+          {
+            src: "/media/projects/agroeco/03-focos.webp",
+            alt: {
+              es: "Focos georreferenciados en el mapa de AgroEco.",
+              en: "Georeferenced outbreaks on the AgroEco map.",
+            },
+          },
+        ],
       },
       {
-        id: "nexora",
-        title: "Nexora · LLM 20M",
-        tag: { es: "Automatización + IA", en: "Automation + AI" },
+        id: "financewise",
+        title: "FinanceWise AI",
+        tag: { es: "Web + IA", en: "Web + AI" },
         desc: {
-          es: "Modelo de lenguaje de 20 millones de parámetros entrenado desde cero en una laptop sin GPU, con interfaz propia. Los límites de precisión están documentados con honestidad.",
-          en: "A 20-million-parameter language model trained from scratch on a laptop with no GPU, with its own interface. Accuracy limits are documented honestly.",
+          es: "Carga estados financieros, valida el balance y desglosa el ROE con DuPont entre margen, rotación y apalancamiento. En el Excel de ejemplo de Comercial Mirador, el ROE pasa de 30,00 % en 2024 a 30,11 % en 2025.",
+          en: "Loads financial statements, validates the balance sheet and breaks ROE down with DuPont into margin, turnover and leverage. In the Comercial Mirador sample spreadsheet, ROE goes from 30.00% in 2024 to 30.11% in 2025.",
         },
-        stack: "Python · PyTorch",
-        live: null,
-        repo: "https://github.com/eduardoevz/fullstack-27m",
-        media: "/media/nexora-demo.webp",
-        color: "#8C7BFF",
+        stack: "Next.js · TypeScript · Firebase · Genkit · Gemini",
+        live: "https://financewise-ai.vercel.app",
+        repo: "https://github.com/eduardoevz/financewise-ai",
+        android: null,
+        color: "#3DE3FF",
+        video: {
+          src: "/media/projects/financewise/financewise.mp4",
+          poster: "/media/projects/financewise/poster.webp",
+          label: {
+            es: "Video stop-motion de FinanceWise AI: se carga el Excel, se valida el balance y se analiza el cambio de rentabilidad.",
+            en: "Stop-motion video of FinanceWise AI: the spreadsheet is loaded, the balance is validated and the change in profitability is analyzed.",
+          },
+        },
+        shots: [
+          {
+            src: "/media/projects/financewise/01-panel.webp",
+            alt: {
+              es: "Panel de carga de FinanceWise AI.",
+              en: "FinanceWise AI upload dashboard.",
+            },
+          },
+          {
+            src: "/media/projects/financewise/02-excel.webp",
+            alt: {
+              es: "Validación del balance a partir del Excel de ejemplo.",
+              en: "Balance-sheet validation from the sample spreadsheet.",
+            },
+          },
+          {
+            src: "/media/projects/financewise/03-analisis.webp",
+            alt: {
+              es: "Gráfico DuPont del análisis de Comercial Mirador.",
+              en: "DuPont chart from the Comercial Mirador analysis.",
+            },
+          },
+        ],
       },
+      {
+        id: "cora",
+        title: "Cora",
+        tag: { es: "App móvil", en: "Mobile app" },
+        desc: {
+          es: "App móvil offline-first que adapta ciclo, chequeos y alertas a 7 etapas de vida. La versión publicada es v3.0.0, con APK oficial para Android 8.0 o superior.",
+          en: "Offline-first mobile app that adapts cycle tracking, check-ins and alerts to 7 life stages. The published version is v3.0.0, with an official APK for Android 8.0 or later.",
+        },
+        stack: "Flutter · Dart · FastAPI · PostgreSQL · Gemini",
+        live: null,
+        repo: "https://github.com/eduardoevz/Cora",
+        android: "https://github.com/eduardoevz/Cora/releases/tag/v3.0.0",
+        color: "#FF6BD6",
+        video: {
+          src: "/media/projects/cora/cora.mp4",
+          poster: "/media/projects/cora/poster.webp",
+          label: {
+            es: "Video stop-motion de Cora: se elige la etapa de vida y las prioridades de seguimiento, incluso sin conexión.",
+            en: "Stop-motion video of Cora: life stage and tracking priorities are chosen, even offline.",
+          },
+        },
+        shots: [
+          {
+            src: "/media/projects/cora/01-etapa.webp",
+            alt: {
+              es: "Cora: elección de etapa de vida con un perfil ficticio.",
+              en: "Cora: choosing a life stage with a fictional profile.",
+            },
+          },
+          {
+            src: "/media/projects/cora/02-prioridades.webp",
+            alt: {
+              es: "Cora: selección de prioridades de seguimiento.",
+              en: "Cora: selecting tracking priorities.",
+            },
+          },
+        ],
+      },
+      {
+        id: "volcanic",
+        title: "Volcanic-2026",
+        tag: { es: "Hackathon", en: "Hackathon" },
+        desc: {
+          es: "Cora para el Hackathon Nicaragua 2026: app Expo/React Native que personaliza ciclo, biblioteca y asistente según la etapa de vida. El repositorio documenta 22 suites Jest / 142 tests y RLS en más de 25 tablas.",
+          en: "Cora for Hackathon Nicaragua 2026: an Expo/React Native app that personalizes cycle tracking, the library and the assistant by life stage. The repository documents 22 Jest suites / 142 tests and RLS on more than 25 tables.",
+        },
+        stack: "React Native · Expo · TypeScript · Supabase · Gemini",
+        live: null,
+        repo: "https://github.com/eduardoevz/Volcanic-2026",
+        android: "https://github.com/eduardoevz/Volcanic-2026/blob/main/releases/Cora-release-2026-08-26.apk",
+        color: "#FFB547",
+        video: {
+          src: "/media/projects/volcanic/volcanic.mp4",
+          poster: "/media/projects/volcanic/poster.webp",
+          label: {
+            es: "Video stop-motion de Volcanic-2026: inicio y calendario para seguir el ciclo según la etapa de vida.",
+            en: "Stop-motion video of Volcanic-2026: home and calendar for tracking the cycle by life stage.",
+          },
+        },
+        shots: [
+          {
+            src: "/media/projects/volcanic/01-etapa.webp",
+            alt: {
+              es: "Cora del hackathon: elección de etapa de vida.",
+              en: "Hackathon Cora: choosing a life stage.",
+            },
+          },
+          {
+            src: "/media/projects/volcanic/02-inicio.webp",
+            alt: {
+              es: "Cora del hackathon: inicio con fase del ciclo y registro de ánimo.",
+              en: "Hackathon Cora: home with cycle phase and mood logging.",
+            },
+          },
+          {
+            src: "/media/projects/volcanic/03-calendario.webp",
+            alt: {
+              es: "Cora del hackathon: calendario de septiembre 2026.",
+              en: "Hackathon Cora: September 2026 calendar.",
+            },
+          },
+        ],
+      },
+    ],
+    extras: [
       {
         id: "resense",
         title: "ReSense Cuenca",
@@ -169,8 +391,8 @@ export const t = {
           en: "Animated urban diorama built in Blender (240 frames) for a watershed-monitoring proposal presented at VolcaNIC.",
         },
         stack: "Blender · Python (bpy)",
-        live: null,
-        repo: null,
+        live: null as string | null,
+        repo: null as string | null,
         media: "/media/sim-cuenca.mp4",
         color: "#FFB547",
       },
